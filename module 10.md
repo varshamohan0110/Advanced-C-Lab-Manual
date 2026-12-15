@@ -10,11 +10,38 @@ Algorithm:
  
 Program:
 
-//type your code here
+~~~
+struct Node{
+    float data; 
+    struct Node *next;
+}*head;
+
+void search(float data)
+{
+    struct Node *current=head;
+    int count=1;
+    int flag=0;
+    while(current!=NULL)
+    {
+        if(current->data==data)
+        {
+            printf("item %.2f found at location %d",current->data,count);
+            flag++;
+        }
+        count++;
+        current=current->next;
+    }
+    if(flag==0)
+    {
+        printf("Item not found");
+    }
+}
+~~~
 
 Output:
 
-//paste your output here
+<img width="840" height="470" alt="image" src="https://github.com/user-attachments/assets/d29e9871-69aa-4ae8-aa7f-05ab99c05d9c" />
+
 
 
 
@@ -33,12 +60,40 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+~~~
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
 
-//type your code here
+
+void insert(int data)
+{
+    struct Node *nnode;
+    nnode=(struct Node*)malloc(sizeof(struct Node));
+    nnode->data=data;
+    nnode->next=NULL;
+    
+    struct Node *current=head;
+    if(head==NULL)
+    {
+        head=nnode;
+        return;
+    }
+    while(current->next!=NULL)
+    {
+        current=current->next;
+    }
+    current->next=nnode;
+    
+}
+~~~
+
 
 Output:
 
-//paste your output here
+<img width="452" height="637" alt="image" src="https://github.com/user-attachments/assets/e100a7a0-121e-4fa2-ab6f-1c1a3e0e4673" />
+
 
  
 Result:
@@ -57,12 +112,30 @@ Algorithm:
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 Program:
+~~~
+struct Node
+{
+    int data;
+    struct Node *prev;
+    struct Node *next;
+}*head;
 
-//type your code here
+void display()
+{
+    struct Node *temp=head;
+    while(temp!=NULL)
+    {
+        printf("%d\n",temp->data);
+        temp=temp->next;
+    }
+}
+~~~
+
 
 Output:
 
-//paste your output here
+<img width="463" height="602" alt="image" src="https://github.com/user-attachments/assets/345d1911-fb42-4bf2-9474-34539f89a676" />
+
 
 
 Result:
@@ -82,12 +155,43 @@ Algorithm:
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 Program:
+~~~
+struct Node{
+    char data; 
+    struct Node *next;
+}*head;
 
-//type your code here
+
+void insert(char data)
+{
+    struct Node *nnode;
+    nnode=(struct Node *)malloc(sizeof(struct Node));
+    nnode->data=data;
+    nnode->next=NULL;
+    
+    struct Node *current=head;
+    if(head==NULL)
+    {
+        head=nnode;
+    }
+    else
+    {
+        while(current->next!=NULL)
+        {
+            current=current->next;
+        }
+        current->next=nnode;
+    }
+    
+    
+}
+~~~
+
 
 Output:
 
-//paste your output here
+<img width="475" height="567" alt="image" src="https://github.com/user-attachments/assets/34f9e246-a675-4afa-8d65-b70d0de98d9c" />
+
 
 
 Result:
@@ -125,11 +229,33 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+~~~
+struct Node{
+    int data; 
+    struct Node *prev;
+    struct Node *next;
+}*head;
+void delete()
+{
+    if(head!=0)
+    {
+        printf("node deleted\n");
+        head=head->next;
+    }
+    else
+    {
+        printf("UNDERFLOW\n");
+    }
+}
+~~~
 
 Output:
 
-//paste your output here
+
+
+<img width="577" height="823" alt="image" src="https://github.com/user-attachments/assets/c2fe8b1a-63b6-4bd5-a866-306cc758925c" />
+
+
 
 
 
