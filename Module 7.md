@@ -15,13 +15,37 @@ Else
 6.	Return 0
  
 Program:
+~~~
 
-//type your code here
+#include <stdio.h>
+
+struct eligible {
+    int age;
+    char n[50];
+};
+
+int main() {
+    struct eligible e;
+
+    scanf("%d", &e.age);
+    scanf("%s", e.n);
+    printf("Age:%d\n", e.age);
+    printf("Name:%s", e.n);
+    printf("vaccine:%d\n", e.age);
+    if (e.age <= 6) {
+        printf("eligibility:no\n");
+    } else {
+        printf("eligibility:yes\n");
+    }
+    return 0;
+}
+~~~
 
 
 Output:
 
-//paste your output here
+<img width="701" height="148" alt="image" src="https://github.com/user-attachments/assets/8c381d1b-5590-4432-838e-b90eade68e87" />
+
 
 
 Result:
@@ -44,15 +68,39 @@ Algorithm:
  
 Program:
 
-//type your code here
+~~~
+
+#include<stdio.h>
+
+struct numbers {
+    int a;
+    int b;
+};
+
+int add(struct numbers n) {
+    return n.a + n.b;
+}
+
+int main() {
+    struct numbers num;
+    int sum;
+    scanf("%d %d", &num.a, &num.b);
+    sum = add(num);
+    printf("%d", sum);
+    return 0;
+}
+~~~
+
 
 
 
 
 Output:
+<img width="826" height="337" alt="image" src="https://github.com/user-attachments/assets/b31eed14-2423-4435-83d6-59766a2e9f93" />
 
 
-//paste your output here
+
+
 
 
 
@@ -86,7 +134,19 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+~~~
+#include <stdio.h>
+int main()
+{
+    char fn[100];
+    scanf("%s",fn);
+    FILE *file=fopen(fn,"w");
+    printf("%s File Created Successfully\n",fn);
+    printf("%s File Opened\n",fn);
+    fclose(file);
+    printf("%s File Closed\n",fn);
+}
+~~~
 
 
 
@@ -94,7 +154,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="832" height="315" alt="image" src="https://github.com/user-attachments/assets/da909938-dd1e-4a3e-a06e-065abb4eb016" />
+
 
 
 
@@ -133,7 +194,27 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+~~~
+#include <stdio.h>
+int main()
+{
+    char fn[100];
+    scanf("%s",fn);
+    
+    FILE *file=fopen(fn,"w");
+    printf("%s Opened\n",fn);
+    
+    int n;
+    char wd[100];
+    scanf("%d",&n);
+    for(int i=0;i<n;i++)
+    {
+        scanf("%s",wd);
+        fputs(wd,file);
+    }
+    printf("Data added Successfully");
+}
+~~~
 
 
 
@@ -141,7 +222,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="830" height="316" alt="image" src="https://github.com/user-attachments/assets/7ff4da93-ffb1-41d5-8cbb-8f4862c9d231" />
+
 
 
 
@@ -187,15 +269,45 @@ Algorithm:
 
 Program:
 
-//type your code here
+~~~
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char subject[50];
+    int marks;
+}Student;
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    Student *students = (Student *)malloc(n * sizeof(Student));
+
+    for (int i = 0; i < n; i++) {
+        scanf("%s", students[i].subject);
+        scanf("%d", &students[i].marks);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("%s  %d\n", students[i].subject, students[i].marks);
+    }
+
+    free(students);
+
+    return 0;
+}
+
+~~~
 
 
 
 
 Output:
 
+<img width="485" height="317" alt="image" src="https://github.com/user-attachments/assets/c4bc57f2-9760-4b4e-9b6b-329e8324ec60" />
 
-//paste your output here
 
 
 
