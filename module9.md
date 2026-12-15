@@ -13,11 +13,21 @@ Algorithm:
  
 Program:
 
-//type your code here
+~~~
+int stack[100],top,i;
+void display()
+{
+    for(i=top;i>=0;i--)
+    {
+        printf("%d\n",stack[i]);
+    }
+}
+~~~
 
 Output:
 
-//paste your output here
+<img width="363" height="506" alt="image" src="https://github.com/user-attachments/assets/1d71e7f0-d17f-40ff-845e-9bedae68275b" />
+
 
 
 
@@ -36,11 +46,27 @@ Algorithm:
  
 Program:
 
-//type your code here
+~~~
+char stack[100];
+int size=3,top=-1;
+void push (char data)
+{
+    if(top==size-1)
+    {
+        printf("stack is full\n");
+    }
+    else
+    {
+        top++;
+        stack[top]=data;
+    }
+}
+~~~
 
 Output:
 
-//paste your output here
+<img width="503" height="542" alt="image" src="https://github.com/user-attachments/assets/a59ba6a6-b0d1-4f3a-9cd7-ed1c6f9ca9ae" />
+
 
 
 
@@ -62,11 +88,29 @@ Algorithm:
  
 Program:
 
-//type your code here
+~~~
+float queue[100];
+int front,rear,i;
+void display()
+{
+    if(front==-1)
+    {
+        printf("No elements to display");
+    }
+    else
+    {
+        for(i=front;i<=rear;i++)
+        {
+            printf("%.1f ",queue[i]);
+        }
+    }
+}
+~~~
 
 Output:
 
-//paste your output here
+<img width="705" height="517" alt="image" src="https://github.com/user-attachments/assets/a2bf3961-cf9a-4c2d-a152-2c1440bf511d" />
+
 
 
 Result:
@@ -85,12 +129,25 @@ Algorithm:
 4.	Call the enqueue function as needed.
 
 Program:
+~~~
+float queue[50];
+int front,rear,size=5;
+void enqueue(float data)
+{
+    if(front==-1||front<size)
+    {
+        front=0;
+        rear++;
+        queue[rear]=data;
+    }
+}
+~~~
 
-//type your code here
 
 Output:
 
-//paste your output here
+<img width="813" height="437" alt="image" src="https://github.com/user-attachments/assets/448e350c-8022-47ed-a610-a891ac5383bc" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,12 +177,27 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
+~~~
+int queue[50];
+int front, rear,i;
+void dequeue()
+{
+    if(front==-1||front>rear)
+    {
+        printf("Queue");
+    }
+    else
+    {
+        front++;
+    }
+}
+~~~
 
-//type your code here
 
 Output:
 
-//paste your output here
+<img width="797" height="637" alt="image" src="https://github.com/user-attachments/assets/4303b545-d644-4bc3-b323-3acca4133d10" />
+
 
 
 Result:
